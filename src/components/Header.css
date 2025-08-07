@@ -1,0 +1,313 @@
+/* Header.css */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #0f1014;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-logo {
+  height: 32px;
+}
+
+.header-upgrade {
+  background-color: #a259ff;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.header-search {
+  display: flex;
+  align-items: center;
+  position: relative;
+  background-color: white;
+  border-radius: 999px;
+  width: 280px;
+  height: 42px;
+  padding-left: 16px;
+  padding-right: 0;
+}
+
+
+.custom-search-input {
+  flex: 1;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  color: black;
+  font-size: 14px;
+  font-style: italic;
+}
+
+
+.search-divider {
+  width: 1px;
+  height: 60%;
+  background-color: #3a3a3a;
+  margin: 0 8px;
+}
+
+.search-icon-right {
+  position: absolute;
+  right: 0;
+  height: 100%;
+  background-color: #00b66c;
+  color: white;
+  padding: 0 16px;
+  border-top-right-radius: 999px;
+  border-bottom-right-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.search-icon-right svg {
+  width: 16px;
+  height: 16px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-links {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.header-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.header-link.active {
+  color: #b5ff00;
+}
+
+.header-link.points {
+  color: #ff29b3;
+}
+
+.header-icon {
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.header-profile {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.hamburger {
+  display: none;
+  font-size: 22px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+.profile-menu {
+  position: absolute;
+  top: 70px;
+  right: 30px;
+  background-color: #1c1c1c;
+  padding: 16px;
+  border-radius: 10px;
+  width: 240px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 999;
+}
+
+.menu-profile-image {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 6px;
+}
+
+.profile-menu .email {
+  color: #ccc;
+  font-size: 14px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #444;
+}
+
+.profile-menu .menu-item {
+  color: white;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.profile-menu .menu-item:hover {
+  background-color: #2a2a2a;
+  color: #b5ff00;
+}
+
+.add-channel-btn {
+  background: transparent;
+  border: 1px solid white;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: white;
+  font-weight: 500;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-channel-btn:hover {
+  background: white;
+  color: black;
+}
+
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: black;
+  color: white;
+  z-index: 10000;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.mobile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.mobile-logo {
+  height: 32px;
+}
+
+.close-mobile {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 18px; /* smaller size */
+  color: white;
+  cursor: pointer;
+  z-index: 10001;
+  padding: 4px;
+}
+
+
+.mobile-socials {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  font-size: 20px;
+}
+
+.mobile-search {
+  display: flex;
+  justify-content: center;
+  margin: 40px auto 28px; /* more top & bottom spacing */
+}
+
+.mobile-menu a {
+  display: block;
+  width: 100%;
+  padding: 14px 0;
+  border-bottom: 1px solid #333;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.social-bar {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+  background-color: transparent;
+}
+
+.social-bar a {
+  color: white;
+  font-size: 22px;
+  transition: opacity 0.3s ease;
+}
+
+.social-bar a:hover {
+  opacity: 0.7;
+}
+
+.social-media-icon {
+  fill: white !important;
+  height: 26px;
+  width: 26px;
+  font-size: 22px;
+  color: white;
+  transition: color 0.2s ease;
+}
+
+.social-media-icon:hover {
+  color: #b5ff00;
+}
+
+@media (max-width: 768px) {
+  .header-search,
+  .header-links {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+
+.mobile-header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.mobile-logo-centered {
+  height: 36px;
+  margin-bottom: 12px;
+}

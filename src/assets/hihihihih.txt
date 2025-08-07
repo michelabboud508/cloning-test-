@@ -1,0 +1,240 @@
+import React, { useEffect, useState } from 'react';
+import './MainContent.css';
+import AddPlaylist from './PlayList';
+
+import addBtnIcon from '../assets/addbtn.png';
+import dwnBtnIcon from '../assets/dwnbtn.png';
+
+import tiktokLogo from '../assets/tiktok.jpg';
+import thematicLogo from '../assets/thematic.jpg';
+import beehiivLogo from '../assets/beehiiv.jpg';
+import invideoLogo from '../assets/invideo.jpg';
+import fiverrLogo from '../assets/fiver.jpg';
+import thematicStoreLogo from '../assets/thematicstore.jpg';
+import spikersLogo from '../assets/spikers.jpg';
+import laterLogo from '../assets/later.jpg';
+import shutterstockLogo from '../assets/shutterstock.jpg';
+import podiaLogo from '../assets/podia.jpg';
+import vidiqLogo from '../assets/vidlq.jpg';
+import ecammLogo from '../assets/ecamm.jpg';
+
+const perksData = [
+  { name: "TikTok Shop Creators", logo: tiktokLogo, description: "We’re inviting select creators...", link: "#" },
+  { name: "Thematic", logo: thematicLogo, description: "Join Thematic’s Affiliate Program...", link: "#" },
+  { name: "beehiiv", logo: beehiivLogo, description: "beehiiv empowers you to create...", link: "#" },
+  { name: "InVideo", logo: invideoLogo, description: "InVideo helps you to transform content...", link: "#" },
+  { name: "Fiverr", logo: fiverrLogo, description: "Fiverr is the world's leading freelance...", link: "#" },
+  { name: "Thematic Store", logo: thematicStoreLogo, description: "Explore exclusive creator merch...", link: "#" },
+  { name: "Spikerz", logo: spikersLogo, description: "Spikerz offers cutting-edge cybersecurity...", link: "#" },
+  { name: "Later", logo: laterLogo, description: "Later is the all-in-one social platform...", link: "#" },
+  { name: "Podia", logo: podiaLogo, description: "Podia helps you build websites...", link: "#" },
+  { name: "Shutterstock", logo: shutterstockLogo, description: "Everything you need to create standout designs...", link: "#" },
+  { name: "vidIQ", logo: vidiqLogo, description: "vidIQ helps boost your YouTube views...", link: "#" },
+  { name: "ecamm", logo: ecammLogo, description: "ecamm is the leading live streaming tool for Mac.", link: "#" }
+];
+
+const MainContent = () => {
+  const [songs, setSongs] = useState([]);
+  const [albums, setAlbums] = useState([]);
+  const [aesthetics, setAesthetics] = useState([]);
+  const [tags, setTags] = useState([]);
+  const [leaderboard, setLeaderboard] = useState([]);
+  const [userPoints, setUserPoints] = useState(null);
+  const [userRank, setUserRank] = useState(null);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [selectedSong, setSelectedSong] = useState(null);
+  const [userId, setUserId] = useState(null);
+  const [recommendedCreators, setRecommendedCreators] = useState([]);
+  const [recommendedArtists, setRecommendedArtists] = useState([]);
+
+  const AUTH_TOKEN = '03ee42b46e36d2d77dbf06a93a65347b';
+
+  useEffect(() => {
+    let id = null;
+    try {
+      id = window?.__THEMATIC_INITIAL_STATE__?.auth?.user?.id;
+    } catch (e) {
+      console.warn("Failed to read user ID:", e);
+    }
+    setUserId(id || 6);
+  }, []);
+
+  useEffect(() => {
+    const fetchSongs = async () => {
+      try {
+        const response = await fetch(`https://api.hellothematic.com/api/v2/songs/featured`, {
+          headers: { Authorization: `Bearer ${AUTH_TOKEN}` }
+        });
+        const data = await response.json();
+        setSongs(data.items?.slice(0, 10) || []);
+        if (data.items?.[0]?.artist_id) {
+          const artistId = data.items[0].artist_id;
+          const albumRes = await fetch(`https://api.hellothematic.com/api/v2/artists/${artistId}/albums`, {
+            headers: { Authorization: `Bearer ${AUTH_TOKEN}` }
+          });
+          const albumData = await albumRes.json();
+          setAlbums(albumData.items?.slice(0, 3) || []);
+        }
+      } catch (error) {
+        console.error('Failed to fetch featured songs or albums:', error);
+      }
+    };
+    fetchSongs();
+  }, []);
+
+  useEffect(() => {
+    const fetchAesthetics = async () => {
+      try {
+        const res = await fetch(`https://api.hellothematic.com/api/v2/users/${userId}/top_genres_and_keywords`, {
+          headers: { Authorization: `Bearer ${AUTH_TOKEN}` }
+        });
+        const data = await res.json();
+        setAesthetics(data.genres?.slice(0, 6) || []);
+      } catch (error) {
+        console.error('Failed to fetch aesthetic data:', error);
+      }
+    };
+    if (userId) fetchAesthetics();
+  }, [userId]);
+
+  useEffect(() => {
+    const fetchTags = async () => {
+      try {
+        const res = await fetch(`https://api.hellothematic.com/api/v2/tags`, {
+          headers: { Authorization: `Bearer ${AUTH_TOKEN}` }
+        });
+        const data = await res.json();
+        setTags(data.items?.slice(0, 6) || []);
+      } catch (error) {
+        console.error('Failed to fetch tags:', error);
+      }
+    };
+    fetchTags();
+  }, []);
+
+  useEffect(() => {
+    const fetchLeaderboard = async () => {
+      try {
+        const res = await fetch(`https://api.hellothematic.com/api/v2/activity_points`, {
+          headers: { Authorization: `Bearer ${AUTH_TOKEN}` }
+        });
+        const data = await res.json();
+        const items = data?.items || [];
+        items.sort((a, b) => b.points - a.points);
+        setLeaderboard(items.slice(0, 5));
+        const userIndex = items.findIndex(item => item.user_id === userId);
+        if (userIndex >= 0) {
+          setUserRank(userIndex + 1);
+          setUserPoints(items[userIndex].points);
+        }
+      } catch (error) {
+        console.error("Failed to fetch leaderboard data:", error);
+      }
+    };
+    if (userId) fetchLeaderboard();
+  }, [userId]);
+
+  useEffect(() => {
+    const fetchSuggestions = async () => {
+      try {
+        const [creatorsRes, artistsRes] = await Promise.all([
+          fetch(`https://api.hellothematic.com/api/v2/creators/trending`, {
+            headers: { Authorization: `Bearer ${AUTH_TOKEN}` }
+          }),
+          fetch(`https://api.hellothematic.com/api/v2/artists/trending`, {
+            headers: { Authorization: `Bearer ${AUTH_TOKEN}` }
+          })
+        ]);
+        const creatorsData = await creatorsRes.json();
+        const artistsData = await artistsRes.json();
+        setRecommendedCreators(creatorsData.items?.slice(0, 10) || []);
+        setRecommendedArtists(artistsData.items?.slice(0, 10) || []);
+      } catch (error) {
+        console.error('Failed to fetch creators or artists:', error);
+      }
+    };
+    fetchSuggestions();
+  }, []);
+
+  const followUser = (id, type) => {
+    console.log(`Follow ${type}:`, id);
+  };
+
+  const openAddModal = (song) => {
+    setSelectedSong(song);
+    setShowAddModal(true);
+  };
+  const closeAddModal = () => setShowAddModal(false);
+
+  return (
+    <div className="main-content-wrapper">
+      <h1 className="main-title">Made for michel abboud</h1>
+      <div className="main-columns">
+        <div className="left-column">
+          <div className="card">
+            <h2 className="section-title">Weekly Matches Just for You</h2>
+            <p>The best songs matched to your video themes and favorite types of music. Updated every week 🖐️</p>
+            <div className="playlist-grid">
+              {songs.map(song => (
+                <div key={song.id} className="playlist-item">
+                  <img src={song.album_art_thumbnail_url || 'https://via.placeholder.com/48'} alt={song.name} className="playlist-cover" />
+                  <div className="playlist-info">
+                    <span className="playlist-title">{song.name}</span>
+                    <span className="playlist-artist">{song.artist_name}</span>
+                  </div>
+                  <div className="playlist-actions">
+                    {song.downloadable && <img src={dwnBtnIcon} alt="Download" className="playlist-action-icon" />}
+                    <img src={addBtnIcon} alt="Add" className="playlist-action-icon" onClick={() => openAddModal(song)} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          {albums.length > 0 && (
+            <div className="card">
+              <h2 className="section-title">Albums</h2>
+              <div className="albums-grid">
+                {albums.map(album => (
+                  <div key={album.id} className="album-item">
+                    <img src={album.cover_art_thumbnail_url?.startsWith('http') ? album.cover_art_thumbnail_url : 'https://via.placeholder.com/100?text=No+Cover'} alt={album.name} className="album-cover" />
+                    <div className="album-info">
+                      <span className="album-title">{album.name}</span>
+                      <span className="album-count">{album.song_count} songs</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="card">
+            <h2 className="section-title">Your Aesthetic</h2>
+            <p className="section-subtitle">Songs matched to your personal vibe</p>
+            <div className="aesthetic-genre-grid">
+              {aesthetics.map(genre => (
+                <div key={genre.id} className="aesthetic-genre-card">
+                  <img src={genre.image_url || 'https://via.placeholder.com/100?text=No+Image'} alt={genre.name} className="aesthetic-genre-image" />
+                  <p className="aesthetic-genre-name">{genre.name}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="card">
+            <h2 className="section-title">Genres You Explore</h2>
+            <p className="section-subtitle">Discover genres based on your listening trends</p>
+            <div className="aesthetic-genre-grid">
+              {tags.map(tag => (
+                <div key={tag.id} className="tag-genre-card">
+                  <img src={tag.thumbnail_image_url || 'https://via.placeholder.com/100?text=No+Image'} alt={tag.name} className="tag-genre-image" />
+                  <p className="tag-genre-name">{tag.name}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      {showAddModal && <AddPlaylist song={selectedSong} onClose={closeAddModal} />}
+    </div>
+  );
+};
+
+export default MainContent;

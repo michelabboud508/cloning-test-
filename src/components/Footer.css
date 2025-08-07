@@ -1,0 +1,144 @@
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  background-color: #0f1014;
+  color: white;
+  padding: 60px 80px;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* Diagonal black section on the left */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -200px;
+  width: 600px;
+  height: 100%;
+  background-color: black;
+  transform: skew(-30deg);
+  z-index: 0;
+}
+
+.footer-left,
+.footer-center,
+.footer-right {
+  position: relative;
+  z-index: 1;
+}
+
+/* Left side */
+.footer-left {
+  flex: 1;
+  min-width: 220px;
+  color: white;
+}
+
+.footer-logo {
+  height: 40px;
+  margin-bottom: 10px;
+  object-fit: contain;
+}
+
+.footer-desc {
+  font-size: 13px;
+  color: #ccc;
+  margin: 10px 0;
+  line-height: 1.4;
+}
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+.footer-social svg {
+  color: white;
+  transition: transform 0.3s;
+}
+
+.footer-social svg:hover {
+  transform: scale(1.2);
+}
+
+.footer-youtube {
+  font-size: 14px;
+  color: #999;
+  margin-top: 15px;
+}
+
+.footer-youtube strong {
+  color: white;
+}
+
+/* Center column: absolutely centered in footer */
+.footer-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 160px;
+  align-items: center;
+  text-align: center;
+}
+
+.footer-center a {
+  text-decoration: none;
+  color: #ddd;
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.footer-center a:hover {
+  color: white;
+}
+
+/* Right column */
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 160px;
+}
+
+.footer-right a {
+  text-decoration: none;
+  color: #ddd;
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.footer-right a:hover {
+  color: white;
+}
+
+/* Responsive behavior */
+@media (max-width: 900px) {
+  .footer {
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+  }
+  .footer::before {
+    display: none; /* Hide diagonal on mobile */
+  }
+  .footer-center {
+    position: static;
+    transform: none;
+    margin: 20px 0;
+  }
+  .footer-left, .footer-right {
+    align-items: center;
+    text-align: center;
+  }
+}

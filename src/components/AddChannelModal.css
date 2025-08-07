@@ -1,0 +1,96 @@
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-box {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 90%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-content {
+  padding: 32px;
+  text-align: center;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.modal-subtitle {
+  font-size: 18px;
+  margin: 12px 0 6px;
+  font-weight: 500;
+}
+
+.modal-helper {
+  font-size: 14px;
+  color: #555;
+}
+
+.modal-helper a {
+  color: #0077cc;
+  text-decoration: underline;
+}
+
+.modal-input {
+  width: 100%;
+  margin-top: 16px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  text-align: center;
+  font-family: monospace;
+}
+
+.modal-save {
+  background: #ccc;
+  border: none;
+  padding: 10px 22px;
+  margin-top: 16px;
+  border-radius: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  color: white;
+  width: 100%;
+}
+
+.modal-save:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.modal-footer {
+  background: #000;
+  padding: 16px;
+  text-align: center;
+}
+
+.modal-footer-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}

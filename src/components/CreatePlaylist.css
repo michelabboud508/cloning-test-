@@ -1,0 +1,33 @@
+/* CreatePlaylist.css */
+.create-playlist-wrapper {
+  padding: 20px;
+  max-width: 400px;
+}
+
+.playlist-input {
+  display: block;
+  margin-bottom: 10px;
+  padding: 10px;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.create-button {
+  background-color: #1db954;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.error-message {
+  color: red;
+  margin-top: 10px;
+}
+
+.existing-playlists ul {
+  list-style: none;
+  padding-left: 0;
+}
